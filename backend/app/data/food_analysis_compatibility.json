@@ -1,0 +1,1078 @@
+{
+  "schema_version": "1.0",
+  "project": "FoodInsightAI",
+  "recognition_class_count": 116,
+  "freshness_category_count": 24,
+  "recognition_classes": [
+    {
+      "model_source": "food101",
+      "class_label": "apple_pie",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "baby_back_ribs",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "baklava",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "beef_carpaccio",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "beef_tartare",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "beet_salad",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "beignets",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "bibimbap",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "bread_pudding",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "breakfast_burrito",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "bruschetta",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "caesar_salad",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "cannoli",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "caprese_salad",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "carrot_cake",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "ceviche",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "cheese_plate",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "cheesecake",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "chicken_curry",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "chicken_quesadilla",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "chicken_wings",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "chocolate_cake",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "chocolate_mousse",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "churros",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "clam_chowder",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "club_sandwich",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "crab_cakes",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "creme_brulee",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "croque_madame",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "cup_cakes",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "deviled_eggs",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "donuts",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "dumplings",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "edamame",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "eggs_benedict",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "escargots",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "falafel",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "filet_mignon",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "fish_and_chips",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "foie_gras",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "french_fries",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "french_onion_soup",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "french_toast",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "fried_calamari",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "fried_rice",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "frozen_yogurt",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "garlic_bread",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "gnocchi",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "greek_salad",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "grilled_cheese_sandwich",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "grilled_salmon",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "guacamole",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "gyoza",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "hamburger",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "hot_and_sour_soup",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "hot_dog",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "huevos_rancheros",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "hummus",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "ice_cream",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "lasagna",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "lobster_bisque",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "lobster_roll_sandwich",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "macaroni_and_cheese",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "macarons",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "miso_soup",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "mussels",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "nachos",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "omelette",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "onion_rings",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "oysters",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pad_thai",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "paella",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pancakes",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "panna_cotta",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "peking_duck",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pho",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pizza",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pork_chop",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "poutine",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "prime_rib",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "pulled_pork_sandwich",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "ramen",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "ravioli",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "red_velvet_cake",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "risotto",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "samosa",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "sashimi",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "scallops",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "seaweed_salad",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "shrimp_and_grits",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "spaghetti_bolognese",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "spaghetti_carbonara",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "spring_rolls",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "steak",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "strawberry_shortcake",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "sushi",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "tacos",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "takoyaki",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "tiramisu",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "tuna_tartare",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "food101",
+      "class_label": "waffles",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "biryani",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "cholebhature",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "dabeli",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "dal",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "dhokla",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "dosa",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "jalebi",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "kathiroll",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "kofta",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "naan",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "pakora",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "paneer",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "panipuri",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "pavbhaji",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    },
+    {
+      "model_source": "indian",
+      "class_label": "vadapav",
+      "freshness": "NOT_VALIDATED",
+      "nutrition": "LOOKUP_ONLY",
+      "recipe": "LOOKUP_ONLY",
+      "fraud": "NOT_VALIDATED",
+      "reason": "Direct freshness and fraud inference have not been validated for this recognition class."
+    }
+  ],
+  "freshness_categories": [
+    "apple",
+    "banana",
+    "beef",
+    "bellpepper",
+    "bittergourd",
+    "bittermelon",
+    "capsicum",
+    "carrot",
+    "chicken",
+    "cucumber",
+    "eggplant",
+    "fish_eye",
+    "mackerel",
+    "mango",
+    "okra",
+    "orange",
+    "papaya",
+    "pineapple",
+    "potato",
+    "silver_barb",
+    "strawberry",
+    "tilapia",
+    "tomato",
+    "tuna"
+  ]
+}

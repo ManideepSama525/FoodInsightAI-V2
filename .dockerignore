@@ -18,3 +18,8 @@ dist
 build
 *.db
 *.sqlite3
+
+# Required application configuration only
+!backend/app/data/
+backend/app/data/**
+!backend/app/data/food_analysis_compatibility.json

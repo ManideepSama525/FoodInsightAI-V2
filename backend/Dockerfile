@@ -5,6 +5,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr t
 RUN addgroup --system app && adduser --system --ingroup app app
 COPY pyproject.toml README.md ./
 COPY backend ./backend
+RUN python -c "from backend.app.services.food_analysis_router import _load_compatibility_config; assert len(_load_compatibility_config()['class_map']) == 116"
+
 COPY docs ./docs
 COPY alembic.ini ./
 RUN python -m pip install --upgrade pip && pip install . && pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 "numpy>=1.26,<3.0"
