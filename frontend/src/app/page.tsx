@@ -7,12 +7,13 @@ import FoodFraudPanel from "./FoodFraudPanel";
 import RegulatoryCompliancePanel from "./RegulatoryCompliancePanel";
 import FoodProfilePanel from "./FoodProfilePanel";
 import RagPanel from "./RagPanel";
+import KnowledgeGraphPanel from "./KnowledgeGraphPanel";
 
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowDownRight, ArrowUpRight, BookOpen, Check, ChefHat, CircleHelp, Database, ImagePlus, LoaderCircle, Search, ShieldCheck, Scale, Sparkles, Utensils, X } from "lucide-react";
 import { api, type Food, type FoodSearchResult, type Recipe, type Recognition, type Nutrient, type FoodSafetyResult, type FreshnessPrediction } from "@/lib/api";
 
-type Tab = "overview" | "nutrition" | "diary" | "recognition" | "recipes" | "profile" | "rag" | "fraud" | "regulatory";
+type Tab = "overview" | "nutrition" | "diary" | "recognition" | "recipes" | "profile" | "rag" | "fraud" | "regulatory" | "graph";
 const fmt = (value: number | null, unit: string) => value === null ? "Not reported" : `${Number(value).toFixed(2)} ${unit}`;
 function Notice({ message, error = false, onClose }: { message: string; error?: boolean; onClose: () => void }) {
   return <div className={`notice ${error ? "notice-error" : ""}`} role="status">{error ? <CircleHelp size={17}/> : <Check size={17}/>}<span>{message}</span><button onClick={onClose} aria-label="Dismiss"><X size={16}/></button></div>;
@@ -184,10 +185,31 @@ function WorkspacePage() {
   async function searchFoods(event: React.FormEvent) {
     event.preventDefault(); if (!query.trim()) return;
     setBusy(true); setSelectedFood(null);
-    try { const [local, remote] = await Promise.all([api.localFoods(query), api.usdaSearch(query)]);
-      setFoods(local); setUsda(remote.results); setNotice(null);
-    } catch (e) { setNotice({message: e instanceof Error ? e.message : "Search failed", error:true}); }
-    finally { setBusy(false); }
+    const searchQuery = query.trim();
+    setNotice(null);
+    setUsda([]);
+    try {
+      const [local, remote] = await Promise.allSettled([
+        api.localFoods(searchQuery).then(setFoods),
+        api.usdaSearch(searchQuery).then(result => setUsda(result.results))
+      ]);
+
+      if (local.status === "rejected") {
+        setFoods([]);
+        setNotice({
+          message: "Local catalog search failed." +
+            (remote.status === "rejected" ? " USDA search is also unavailable." : ""),
+          error: true
+        });
+      } else if (remote.status === "rejected") {
+        setNotice({
+          message: "USDA online search is unavailable. Local catalog results remain available.",
+          error: true
+        });
+      }
+    } finally {
+      setBusy(false);
+    }
   }
   async function importFood(id: number) {
     setBusy(true);
@@ -347,7 +369,7 @@ function WorkspacePage() {
     }
   }
   const nav: {id:Tab;label:string;icon:typeof Activity}[] = [
-    {id:"overview",label:"Overview",icon:Activity},{id:"nutrition",label:"Nutrition",icon:Search},
+    {id:"overview",label:"Overview",icon:Activity},{id:"nutrition",label:"Nutrition",icon:Search},{id:"graph",label:"Knowledge graph",icon:Database},
     {id:"diary",label:"Food diary",icon:BookOpen},{id:"rag",label:"Food intelligence",icon:Sparkles},{id:"recognition",label:"Food scan",icon:ImagePlus},{id:"recipes",label:"Recipes",icon:ChefHat},{id:"fraud",label:"Food fraud",icon:ShieldCheck},{id:"regulatory",label:"Regulatory compliance",icon:Scale},{id:"profile",label:"Food profile",icon:Activity},
   ];
 
@@ -448,6 +470,7 @@ function WorkspacePage() {
         {tab==="diary"&&<DiaryPanel />}
         {tab==="profile"&&<FoodProfilePanel recipes={recipes} />}
         {tab==="rag"&&<RagPanel />}
+        {tab==="graph"&&<KnowledgeGraphPanel />}
         {tab==="recognition"&&<><div className="page-intro"><p className="eyebrow">IMAGE ANALYSIS</p><h1>Food <em>recognition.</em></h1><p>Upload a clear image. Predictions below the confidence threshold are sent for human review.</p></div><div className="scan-layout"><section className="upload-panel"><label className="field-label" htmlFor="recognition-model">Recognition model</label><select id="recognition-model" value={recognitionModel} onChange={e=>{setRecognitionModel(e.target.value as "food101" | "indian");setRecognition(null);setFoodScanSafety({});setFoodScanSafetyErrors({});}}><option value="indian">Indian foods Â· 15 classes</option><option value="food101">Food-101 Â· 101 classes</option></select><label className="field-label" htmlFor="freshness-category">Freshness category (optional)</label><select id="freshness-category" value={freshnessCategory} onChange={e=>{setFreshnessCategory(e.target.value);setFreshness(null);setFreshnessError(null);}}><option value="">Skip freshness analysis</option>{freshnessCategories.map(category=><option key={category} value={category}>{category.replace(/_/g," ")}</option>)}</select><button type="button" className="button button-secondary full-button" onClick={runFreshness} disabled={!image||!freshnessCategory||freshnessBusy}>{freshnessBusy?<LoaderCircle className="spin" size={16}/>:<Activity size={16}/>} Check freshness</button><p className="privacy-note">Select the actual food category before checking freshness. This analysis is independent of food recognition.</p>
 
 <label className="upload-zone"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{setImage(e.target.files?.[0]??null);setRecognition(null);setFoodScanSafety({});setFoodScanSafetyErrors({});setFreshness(null);setFreshnessError(null);}}/><span className="upload-symbol"><ImagePlus size={28}/></span><strong>{image?image.name:"Drop an image or browse"}</strong><small>JPG, PNG or WEBP Â· Max 10 MB</small></label>{imagePreview&&<div className="image-preview"><Image src={imagePreview} alt="Selected food for recognition" width={640} height={480} unoptimized style={{width:"auto",height:"auto",maxWidth:"100%",maxHeight:"300px"}}/></div>}{image&&<div className="file-selected"><Check size={15}/> Image selected <button onClick={()=>{setImage(null);setRecognition(null);setFoodScanSafety({});setFoodScanSafetyErrors({});setFreshness(null);setFreshnessError(null);}}>Remove</button></div>}<button className="button button-primary full-button" onClick={runRecognition} disabled={!image||busy}>{busy?<LoaderCircle className="spin" size={16}/>:<Sparkles size={16}/>} Analyze image</button><p className="privacy-note">Images are validated by the API. Recognition requires a trained model artifact to be configured.</p></section><section className="scan-result">{recognition?<><p className="eyebrow">ANALYSIS RESULT</p><h2>{recognition.predicted_food??"Needs your review"}</h2><p>{recognition.message??"Model prediction returned."}</p><div className="confidence-row"><span>Top confidence</span><strong>{recognition.confidence===null?"â€”Â":`${(recognition.confidence*100).toFixed(1)}%`}</strong></div>{recognition.top_predictions.map((p,i)=><div className="prediction-row" key={`${p.food_label}-${i}`}><span>{p.food_label}</span><strong>{(p.confidence*100).toFixed(1)}%</strong><div className="confidence-track"><i style={{width:`${p.confidence*100}%`}}/></div></div>)}{recognition.needs_review ? <section className="recipe-preview" aria-live="polite"><h3>HUMAN REVIEW REQUIRED</h3><p className="preview-note">This prediction has not been confirmed. Dish matching and recipe-associated ingredients are withheld until the prediction is reviewed.</p></section> : <>{recognition.canonical_dish_name&&<div className="recipe-preview"><h3>Knowledge Graph dish</h3><p>{recognition.canonical_dish_name}</p></div>}<section className="recipe-preview"><h3>RECIPE-ASSOCIATED INGREDIENTS</h3><p className="preview-note">These ingredients come from linked recipe records. They were not detected in the uploaded image. Their mapping and quantity statuses are shown for transparency; this Food Scan display does not calculate nutrition from them.</p>{recognition.associated_recipes?.length?recognition.associated_recipes.map(recipe=><article key={recipe.recipe_id} className="saved-recipe"><div><h3>{recipe.recipe_name}</h3><small>{recipe.servings} servings Â· {recipe.source_attribution??recipe.source??recipe.association_source}</small></div>{recipe.ingredients.length?<div className="ingredient-list">{recipe.ingredients.map((ingredient,index)=><div key={`${recipe.recipe_id}-${index}`}><span><strong>{ingredient.ingredient_name}</strong><small>{ingredient.quantity===null?"Quantity not specified":`${ingredient.quantity} ${ingredient.unit??""}`} Â· Mapping: {ingredient.mapping_status} Â· Quantity: {ingredient.quantity_status}</small></span></div>)}</div>:<p className="preview-note">No ingredient records are available for this recipe.</p>}{recipe.source_url&&<a href={recipe.source_url} target="_blank" rel="noreferrer">Recipe source</a>}</article>):<p className="preview-note">No curated public recipe is currently associated with this dish. Ingredients have not been inferred from the image.</p>}</section></>}</>:<div className="empty-state tall"><ImagePlus/><h2>Your result will appear here.</h2><p>Model predictions include ranked candidates and a confidence-based review state.</p></div>}{recognition && <section className="recipe-preview" aria-live="polite">

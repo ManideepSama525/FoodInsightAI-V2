@@ -458,6 +458,34 @@ export function regulatoryBreadPreview(payload: {
   );
 }
 
+
+export type GraphNutrient = {
+  key: string;
+  name: string;
+  amount: number | null;
+  unit: string | null;
+  basis_g: number | null;
+  source: string | null;
+  source_nutrient_id?: string | null;
+  derivation_code?: string | null;
+  derivation_description?: string | null;
+  derivation_source_description?: string | null;
+};
+
+export type FoodNeighborhood = {
+  food: {
+    food_id: number;
+    name: string;
+    category?: string | null;
+    source?: string | null;
+    source_url?: string | null;
+    description?: string | null;
+    external_id?: string | null;
+  };
+  nutrients: GraphNutrient[];
+  recipes: unknown[];
+};
+
 export const api = {
   generateRecipe: (payload: { title: string }) =>
     request<GeneratedRecipeResult>("/recipes/generate", { method: "POST", body: JSON.stringify(payload) }),
@@ -588,6 +616,9 @@ export const api = {
 
   knowledgeGraphStatus: () =>
     request<{ enabled: boolean; connected: boolean; database: string }>("/knowledge-graph/status"),
+
+  foodNeighborhood: (foodId: number) =>
+    request<FoodNeighborhood>(`/knowledge-graph/foods/${foodId}`),
 
   foodRecommendations: (limit = 10) =>
     request<FoodRecommendationResponse>(`/food-profile/recommendations?limit=${limit}`),
