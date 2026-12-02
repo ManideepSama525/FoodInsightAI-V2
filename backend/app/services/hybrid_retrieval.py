@@ -349,6 +349,88 @@ def _rank_general_nutrition_results(
     return sorted(results, key=sort_key)
 
 
+
+# Specific nutrient queries use structured identifiers rather than
+# substring matches against titles or evidence descriptions.
+NUTRIENT_KEY_EQUIVALENTS = {
+    "energy_kcal": {"energy_kcal"},
+    "protein": {"protein"},
+    "total_carbohydrate": {"total_carbohydrate"},
+    "total_fat": {"total_fat"},
+    "fiber": {"fiber", "dietary_fiber"},
+    "sodium": {"sodium"},
+    "cholesterol": {"cholesterol"},
+    "saturated_fat": {"saturated_fat", "total_saturated_fat"},
+    "sugar": {"sugar", "sugars", "total_sugar", "total_sugars"},
+}
+
+MIXED_INTENT_TERMS = {
+    "recipe", "recipes", "regulatory", "regulation",
+    "regulations", "fssai", "law", "legal", "compliance",
+    "standard", "standards", "label", "labeling", "labelling",
+}
+
+
+def _food_query_tokens(query: str) -> list[str]:
+    """Remove explicit mass quantities without changing original query."""
+    without_measurements = re.sub(
+        r"\b\d+(?:[.,]\d+)?\s*"
+        r"(?:kilograms?|kg|milligrams?|mg|micrograms?|mcg|grams?|g)\b",
+        " ",
+        query.lower(),
+    )
+    return _tokens(without_measurements)
+
+
+def _specific_nutrient_keys(query: str) -> set[str]:
+    """Identify supported nutrient intents; preserve mixed-domain retrieval."""
+    words = set(re.findall(r"[a-z0-9]+", query.lower()))
+
+    if words.intersection(MIXED_INTENT_TERMS):
+        return set()
+
+    phrases = _requested_nutrient_phrases(query)
+    keys = set()
+
+    for key, aliases in NUTRIENT_QUERY_PHRASES.items():
+        if any(phrase in aliases for phrase in phrases):
+            keys.update(NUTRIENT_KEY_EQUIVALENTS.get(key, {key}))
+
+    return keys
+
+
+def _filter_specific_nutrients(
+    candidates: dict[tuple[str, str], dict[str, Any]],
+    requested_keys: set[str],
+    anchor_ids: set[str],
+) -> dict[tuple[str, str], dict[str, Any]]:
+    """Keep only explicitly requested, source-identified measurements."""
+    filtered = {}
+
+    for candidate_key, item in candidates.items():
+        if item.get("source_type") != "nutrient":
+            continue
+
+        records = item.get("provenance_records") or [
+            item.get("provenance") or {}
+        ]
+
+        if not records or not all(
+            isinstance(record, dict)
+            and record.get("nutrient_key") in requested_keys
+            and (
+                not anchor_ids
+                or str(record.get("food_id")) in anchor_ids
+            )
+            for record in records
+        ):
+            continue
+
+        filtered[candidate_key] = item
+
+    return filtered
+
+
 def retrieve_hybrid_evidence(
     db: Session,
     query: str,
@@ -403,7 +485,9 @@ def retrieve_hybrid_evidence(
         }, "sql", rank)
 
     # 2. SQL food-catalog matching, followed by graph neighborhood retrieval.
-    food_terms = _food_query_terms(terms)
+    food_tokens = _food_query_tokens(query)
+    food_terms = _food_query_terms(food_tokens)
+    requested_keys = _specific_nutrient_keys(query)
     food_conditions = []
     for term in food_terms:
         pattern = f"%{term}%"
@@ -421,9 +505,56 @@ def retrieve_hybrid_evidence(
             .order_by(Food.name.asc())
         ).unique().all()
 
-    anchor_ids = _food_anchor_ids(foods, terms)
+    anchor_ids = _food_anchor_ids(foods, food_tokens)
+
+    # Never replace an unresolved food with unrelated evidence.
+    if requested_keys and food_terms and not anchor_ids:
+        return []
+
     if anchor_ids:
         foods = [food for food in foods if str(food.id) in anchor_ids]
+
+    # Supplement broad lexical retrieval with exact indexed
+    # food-and-nutrient evidence identifiers.
+    if requested_keys and anchor_ids:
+        requested_source_ids = [
+            f"{food_id}:{nutrient_key}"
+            for food_id in sorted(anchor_ids)
+            for nutrient_key in sorted(requested_keys)
+        ]
+
+        targeted_documents = db.scalars(
+            select(EvidenceDocument)
+            .where(
+                EvidenceDocument.status == "indexed",
+                EvidenceDocument.source_type == "nutrient",
+                EvidenceDocument.source_id.in_(requested_source_ids),
+            )
+            .order_by(EvidenceDocument.id.asc())
+        ).all()
+
+        for rank, document in enumerate(
+            targeted_documents,
+            start=len(sql_documents) + 1,
+        ):
+            candidate_key = (
+                document.source_type,
+                str(document.source_id),
+            )
+
+            if "sql" in candidates.get(
+                candidate_key, {}
+            ).get("retrieval_sources", []):
+                continue
+
+            _merge_candidate(candidates, {
+                "source_type": document.source_type,
+                "source_id": document.source_id,
+                "title": document.title,
+                "content": document.content,
+                "provenance": document.provenance or {},
+                "content_hash": document.content_hash,
+            }, "sql", rank)
 
     for rank, food in enumerate(foods, start=1):
         provenance = {
@@ -516,6 +647,15 @@ def retrieve_hybrid_evidence(
     candidates = _filter_candidates_to_food_anchors(
         candidates, anchor_ids
     )
+
+    # Specific nutrient questions must not be padded with
+    # unrelated nutrients or non-measurement evidence.
+    if requested_keys:
+        candidates = _filter_specific_nutrients(
+            candidates,
+            requested_keys,
+            anchor_ids,
+        )
 
     # Aggregate candidates and retain all source attribution.
     results = aggregate_evidence(list(candidates.values()))

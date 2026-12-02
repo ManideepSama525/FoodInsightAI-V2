@@ -237,7 +237,11 @@ def test_hybrid_retrieval_detects_conflicting_nutrient_sources(monkeypatch):
         "score": 0.91,
     }
 
-    db = FakeDB([sql_nutrient], [])
+    db = FakeDB(
+        [sql_nutrient],
+        [_catalog_food(5, "Hummus")],
+        [],
+    )
 
     monkeypatch.setattr(hybrid.knowledge_graph, "_driver", None)
     monkeypatch.setattr(
@@ -289,7 +293,11 @@ def test_hybrid_retrieval_marks_different_measurement_bases_incomparable(
         "score": 0.90,
     }
 
-    db = FakeDB([sql_nutrient], [])
+    db = FakeDB(
+        [sql_nutrient],
+        [_catalog_food(5, "Hummus")],
+        [],
+    )
 
     monkeypatch.setattr(hybrid.knowledge_graph, "_driver", None)
     monkeypatch.setattr(
@@ -553,3 +561,176 @@ def test_hybrid_retrieval_excludes_stale_regulatory_evidence():
     )
 
     assert ("regulatory", "STALE-NOTICE") not in candidates
+
+
+def _catalog_food(food_id, name):
+    return SimpleNamespace(
+        id=food_id,
+        name=name,
+        normalized_name=name.lower(),
+        category=None,
+        description=name,
+        source="usda_fdc",
+        source_url="https://example.test/food",
+        external_id=str(food_id),
+        nutrients=[],
+    )
+
+
+def _measurement(food_id, nutrient_key, amount=7.35):
+    return {
+        "source_type": "nutrient",
+        "source_id": f"{food_id}:{nutrient_key}",
+        "title": nutrient_key,
+        "content": f"{nutrient_key}: {amount} g per 100 g",
+        "provenance": {
+            "food_id": food_id,
+            "food_name": "Hummus" if food_id == 5 else "Other food",
+            "nutrient_key": nutrient_key,
+            "amount": amount,
+            "unit": "g",
+            "basis_g": 100,
+            "source": "usda_fdc",
+        },
+    }
+
+
+@pytest.mark.parametrize("query", [
+    "Protein content in hummus per 100 grams",
+    "How much protein is in hummus per 100g?",
+    "Protein in hummus per 100 g",
+    "Protein in hummus per 50 grams",
+])
+def test_measurement_quantities_do_not_break_food_matching(query):
+    foods = [
+        _catalog_food(5, "Hummus"),
+        _catalog_food(6, "Almond milk"),
+    ]
+
+    assert hybrid._food_anchor_ids(
+        foods, hybrid._food_query_tokens(query)
+    ) == {"5"}
+
+
+def test_specific_query_returns_only_requested_food_and_nutrient(monkeypatch):
+    document = evidence(
+        "nutrient",
+        "5:protein",
+        _measurement(5, "protein")["provenance"],
+    )
+
+    db = FakeDB([], [_catalog_food(5, "Hummus")], [document])
+
+    monkeypatch.setattr(hybrid.knowledge_graph, "_driver", None)
+
+    monkeypatch.setattr(
+        hybrid,
+        "search_evidence",
+        lambda query, top_k: [
+            _measurement(5, "protein"),
+            _measurement(5, "total_fat"),
+            _measurement(6, "protein"),
+            _measurement(5, "fiber"),
+        ],
+    )
+
+    results = hybrid.retrieve_hybrid_evidence(
+        db,
+        "Protein content in hummus per 100 grams",
+        top_k=8,
+    )
+
+    assert len(results) == 1
+    assert results[0]["source_id"] == "5:protein"
+    assert set(results[0]["retrieval_sources"]) == {"sql", "vector"}
+    assert results[0]["provenance"]["basis_g"] == 100
+    assert results[0]["provenance"]["amount"] == 7.35
+    assert not db.results
+
+
+def test_unknown_specific_food_returns_no_evidence(monkeypatch):
+    db = FakeDB([], [_catalog_food(5, "Hummus")])
+
+    monkeypatch.setattr(
+        hybrid,
+        "search_evidence",
+        lambda *args, **kwargs: pytest.fail(
+            "Vector search must not substitute unrelated foods"
+        ),
+    )
+
+    assert hybrid.retrieve_hybrid_evidence(
+        db, "protein in unknown imaginary food"
+    ) == []
+
+
+def test_requested_nutrient_missing_does_not_return_other_nutrients(monkeypatch):
+    db = FakeDB([], [_catalog_food(5, "Hummus")], [])
+
+    monkeypatch.setattr(hybrid.knowledge_graph, "_driver", None)
+
+    monkeypatch.setattr(
+        hybrid,
+        "search_evidence",
+        lambda query, top_k: [
+            _measurement(5, "protein"),
+            _measurement(5, "total_fat"),
+        ],
+    )
+
+    assert hybrid.retrieve_hybrid_evidence(
+        db, "sodium in hummus"
+    ) == []
+
+
+def test_specific_filter_does_not_confuse_fat_types():
+    keys = hybrid._specific_nutrient_keys(
+        "saturated fat in hummus"
+    )
+
+    assert "saturated_fat" in keys
+    assert "total_fat" not in keys
+
+
+def test_multiple_nutrient_intents_are_preserved():
+    keys = hybrid._specific_nutrient_keys(
+        "protein and fiber in hummus"
+    )
+
+    assert {"protein", "fiber"}.issubset(keys)
+
+
+def test_regulatory_and_recipe_queries_keep_existing_retrieval():
+    assert hybrid._specific_nutrient_keys(
+        "FSSAI protein labelling requirements"
+    ) == set()
+
+    assert hybrid._specific_nutrient_keys(
+        "high protein hummus recipe"
+    ) == set()
+
+
+def test_specific_filter_uses_structured_provenance_not_title():
+    item = _measurement(5, "total_fat")
+    item["title"] = "Protein information"
+
+    assert hybrid._filter_specific_nutrients(
+        {("nutrient", "5:total_fat"): item},
+        {"protein"},
+        {"5"},
+    ) == {}
+
+
+def test_specific_filter_rejects_unrelated_provenance():
+    item = _measurement(5, "protein")
+
+    item["provenance_records"] = [
+        _measurement(5, "protein")["provenance"],
+        _measurement(6, "protein")["provenance"],
+    ]
+
+    assert hybrid._filter_specific_nutrients(
+        {("nutrient", "5:protein"): item},
+        {"protein"},
+        {"5"},
+    ) == {}
